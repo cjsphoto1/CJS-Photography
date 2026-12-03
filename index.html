@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CJS Photography | Dover, OH &amp; Tuscarawas County</title>
+<meta name="description" content="CJS Photography by Connor Stewart: portraits, senior sessions, events and commercial work in Dover, Ohio and Tuscarawas County.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="images/logo.png">
+<style>
+:root{
+  --bg:#0a1029; --bg2:#1b0f3d; --ink:#f4f1fc; --muted:#aab0d0; --line:rgba(244,241,252,.14);
+  --accent:#8433e8; --accent-2:#9a55f0; --accent-hi:#74e3f0;
+  --serif:'Montserrat','Hanken Grotesk',system-ui,sans-serif; --sans:'Hanken Grotesk',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:linear-gradient(180deg,#0a1029 0%,#120c30 100%) fixed;background-color:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.section{padding:clamp(72px,10vw,140px) 0}
+.alt{background:var(--bg2)}
+.section-head{margin-bottom:40px}
+.section-head p{color:var(--muted);margin-top:12px;max-width:46ch}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,48px);transition:background .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(10,16,41,.62);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);padding-block:12px;border-color:var(--line)}
+.brand{font-family:var(--serif);font-size:1.4rem;font-weight:500}
+.brand span{font-weight:300;font-style:italic;color:var(--accent-hi)}
+.nav-links{display:flex;gap:28px;align-items:center;font-size:.95rem}
+.nav-links a{opacity:.8;transition:opacity .2s,color .2s}
+.nav-links a:hover{opacity:1;color:var(--accent-hi)}
+.nav-links .nav-cta{border:1px solid var(--accent);padding:8px 18px;border-radius:99px;opacity:1}
+.nav-links .nav-cta:hover{background:var(--accent);color:#fff}
+.nav-toggle{display:none;background:none;border:0;width:36px;height:36px;position:relative;cursor:pointer}
+.nav-toggle span{position:absolute;left:6px;right:6px;height:1.5px;background:var(--ink);transition:transform .3s}
+.nav-toggle span:first-child{top:13px}.nav-toggle span:last-child{top:21px}
+.nav-toggle[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
+.nav-toggle[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:#151b3d center/cover;animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,16,41,.92) 8%,rgba(10,16,41,.25) 55%,rgba(10,16,41,.55))}
+.hero-inner{position:relative;z-index:2;padding:0 clamp(20px,4vw,48px) clamp(56px,10vh,110px);max-width:1200px;animation:rise 1.2s .4s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{font-size:clamp(3.4rem,13vw,10rem);font-weight:300;letter-spacing:-.03em;line-height:.92}
+.hero p{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.6vw,1.7rem);color:var(--accent-hi);margin:20px 0 36px;max-width:28ch}
+@keyframes settle{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+/* Buttons */
+.btn{display:inline-block;padding:14px 30px;border-radius:99px;border:1px solid var(--accent);cursor:pointer;font-weight:500;font-size:.95rem;transition:background .25s,color .25s,transform .25s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-2);transform:translateY(-2px)}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--accent);color:#fff;transform:translateY(-2px)}
+
+/* Portfolio */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.filters button{background:none;border:1px solid var(--line);padding:8px 20px;border-radius:99px;cursor:pointer;color:var(--muted);transition:all .25s}
+.filters button:hover{color:var(--ink);border-color:var(--accent)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:240px;grid-auto-flow:dense;gap:14px}
+.item{position:relative;overflow:hidden;cursor:zoom-in;background:var(--bg2);border:0;padding:0;border-radius:4px;transition:opacity .35s,transform .35s}
+.item.tall{grid-row:span 2}.item.wide{grid-column:span 2}
+.item.hide{opacity:0;transform:scale(.94)}
+.item img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.item:hover img{transform:scale(1.06)}
+.item span{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;text-align:left;font-family:var(--serif);font-style:italic;background:linear-gradient(transparent,rgba(0,0,0,.7));opacity:0;transform:translateY(8px);transition:.35s}
+.item:hover span,.item:focus-visible span{opacity:1;transform:none}
+
+/* Packages */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.card{position:relative;display:flex;flex-direction:column;padding:36px 30px;border:1px solid var(--line);border-radius:8px;background:var(--bg);transition:transform .35s,border-color .35s,box-shadow .35s}
+.card:hover{transform:translateY(-10px);border-color:var(--accent);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.card.featured{border-color:var(--accent)}
+.tag{position:absolute;top:-13px;left:30px;background:var(--accent);color:#fff;font-size:.78rem;font-weight:600;padding:3px 14px;border-radius:99px}
+.card h3{font-size:1.9rem}
+.price{font-family:var(--serif);font-size:3rem;color:var(--accent-hi);margin:14px 0 20px}
+.price small{font-family:var(--sans);font-size:.85rem;color:var(--muted)}
+.card ul{list-style:none;margin-bottom:32px;flex:1}
+.card li{padding:10px 0 10px 24px;border-top:1px solid var(--line);position:relative;color:var(--muted)}
+.card li::before{content:"";position:absolute;left:2px;top:19px;width:10px;height:5px;border-left:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);transform:rotate(-45deg)}
+
+/* About */
+.about{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,7vw,96px);align-items:center}
+.about-photo{position:relative;aspect-ratio:4/5}
+.about-photo::before{content:"";position:absolute;inset:24px -24px -24px 24px;border:1px solid var(--accent);border-radius:4px}
+.about-photo img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:4px}
+.about-copy h2{margin-bottom:24px}
+.about-copy p{color:var(--muted);margin-bottom:16px;max-width:56ch;font-size:1.05rem}
+.badges{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.badge{border:1px solid var(--line);border-radius:12px;padding:14px 20px;background:var(--bg2);transition:border-color .3s}
+.badge:hover{border-color:var(--accent)}
+.badge strong{display:block;font-family:var(--serif);font-weight:500;font-size:1.2rem;color:var(--accent-hi)}
+.badge span{font-size:.85rem;color:var(--muted)}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,7vw,96px);align-items:start}
+.contact-intro p{color:var(--muted);margin:16px 0 24px;max-width:38ch}
+.mail{font-family:var(--serif);font-size:1.3rem;color:var(--accent-hi);border-bottom:1px solid var(--accent);overflow-wrap:anywhere}
+.social{display:flex;gap:14px;margin-top:32px}
+.social a{width:52px;height:52px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:all .3s}
+.social a:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-3px)}
+.social svg{width:22px;height:22px}
+.form{display:grid;gap:18px}
+.form label{display:grid;gap:6px;font-size:.9rem;color:var(--muted)}
+.form input,.form select,.form textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:13px 14px;color:var(--ink);transition:border-color .2s;width:100%}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--accent)}
+.form input[type=date]{color-scheme:dark}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hp{position:absolute;left:-9999px}
+.form .btn{justify-self:start}
+.form .btn:disabled{opacity:.6;cursor:wait}
+.status{min-height:1.5em;font-size:.95rem}
+.status.ok{color:#8fcf9b}.status.err{color:#e58a7b}
+.footer{padding:36px 24px;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(10,9,6,.96);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox figure{max-width:90vw;text-align:center}
+.lightbox img{max-height:80vh;max-width:90vw;margin:0 auto;border-radius:4px;transition:opacity .25s}
+.lightbox figcaption{margin-top:14px;font-family:var(--serif);font-style:italic;color:var(--muted)}
+.lb-close,.lb-nav{position:absolute;background:none;border:0;color:var(--ink);cursor:pointer;line-height:1;transition:color .2s}
+.lb-close:hover,.lb-nav:hover{color:var(--accent-hi)}
+.lb-close{top:18px;right:24px;font-size:2.6rem}
+.lb-nav{top:50%;transform:translateY(-50%);font-size:4rem;padding:10px 18px}
+.lb-prev{left:6px}.lb-next{right:6px}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.cards .reveal:nth-child(2){transition-delay:.1s}.cards .reveal:nth-child(3){transition-delay:.2s}
+
+/* Responsive */
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+  .cards{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+  .about,.contact{grid-template-columns:1fr}
+  .about-photo{max-width:420px;margin:0 24px 0 0}
+}
+@media (max-width:700px){
+  .nav-toggle{display:block}
+  .nav-links{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;justify-content:center;gap:28px;height:100vh;background:rgba(10,16,41,.97);font-size:1.5rem;font-family:var(--serif);transform:translateY(-100%);transition:transform .45s cubic-bezier(.2,.7,.2,1);z-index:-1}
+  .nav-links.open{transform:none}
+  .nav{z-index:60}
+  .row{grid-template-columns:1fr}
+  .item.wide{grid-column:span 2}
+}
+@media (max-width:480px){.grid{grid-auto-rows:170px;gap:8px}.lb-nav{font-size:3rem;padding:8px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* Brand additions */
+.brand{display:flex;align-items:center;gap:10px}
+.brand-logo{width:38px;height:38px;border-radius:50%}
+.about-photo{aspect-ratio:1}
+.about-photo img{border-radius:50%;object-fit:cover}
+.about-photo::before{border-radius:50%}
+.contact-lines{display:grid;gap:8px;justify-items:start}
+.social a{width:auto;border-radius:99px;padding:0 20px 0 14px;gap:10px;display:flex;align-items:center;height:52px;font-size:.95rem}
+.social{flex-wrap:wrap}
+
+/* Bold sans headings */
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;text-transform:none}
+h1{font-weight:800;letter-spacing:-.04em;line-height:.95}
+h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+.hero h1{font-size:clamp(3rem,11vw,8.5rem);font-weight:800}
+.hero p{font-style:normal;font-weight:500;letter-spacing:.01em}
+.brand{font-weight:700;font-size:1.15rem}
+.brand span{font-style:normal;font-weight:500}
+.card h3{font-size:1.4rem;font-weight:700}
+.price{font-weight:700;font-size:2.6rem}
+.badge strong{font-weight:700;font-size:1.05rem}
+.mail{font-weight:600;font-size:1.1rem}
+.item span,.lightbox figcaption{font-style:normal;font-weight:500}
+.alt{background:linear-gradient(160deg,#25135a 0%,#170d3a 55%,#0f1536 100%)}
+
+/* Tabs / views */
+.view{display:none}
+.view.active{display:block;animation:fade .5s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.page-top{padding-top:clamp(120px,16vw,170px);min-height:100vh}
+.nav-links a.current:not(.nav-cta){opacity:1;color:var(--accent-hi)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--bg2) center/cover;display:flex;align-items:flex-end;transition:transform .4s}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(10,16,41,.9))}
+.tile span{position:relative;z-index:1;padding:18px;font-family:var(--serif);font-weight:700;font-size:1.1rem}
+.tile:hover{transform:translateY(-6px)}
+.empty{grid-column:1/-1;color:var(--muted);padding:40px 0}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,1fr)}}
+
+/* Services: 2x2 */
+.cards{grid-template-columns:repeat(2,1fr)}
+.price.quote{font-size:1.5rem;padding:14px 0 6px}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
+
+.embed{width:100%;height:80vh;min-height:480px;border:0;border-radius:8px;background:#fff}
+.tile:not([style]){background:linear-gradient(160deg,#25135a,#0f1536)}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#home" class="brand"><img src="images/logo.png" alt="" class="brand-logo">CJS <span>Photography</span></a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+  <nav class="nav-links" id="navLinks">
+    <a href="#home" data-view="home">Home</a>
+    <a href="#portfolio" data-view="portfolio">Portfolio</a>
+    <a href="#services" data-view="services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact" class="nav-cta">Book a session</a>
+  </nav>
+</header>
+
+
+
+
+
+
+
+
+
+
+
+<main class="view active" id="view-home">
+<!-- HERO: swap the background with images/hero.jpg -->
+<section class="hero" id="home">
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=80')"></div>
+  <div class="hero-inner">
+    <h1>CJS Photography</h1>
+    <p id="heroTag">Capturing the Light Across Northeast Ohio</p>
+    <a href="#portfolio" class="btn btn-primary">View Portfolio</a>
+  </div>
+</section>
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head reveal"><h2>What I shoot</h2><p>Pick a category to see the work.</p></div>
+    <div class="tiles reveal" id="tiles"></div>
+  </div>
+</section>
+<section class="section" id="about">
+  <div class="wrap about">
+    <!-- HEADSHOT: replace with your own file at images/headshot.png -->
+    <div class="about-photo reveal">
+      <img id="aboutImg" src="images/headshot.png" alt="Connor Stewart, photographer" loading="lazy">
+    </div>
+    <div class="about-copy reveal">
+      <h2 id="aboutHeading">Hello there!</h2>
+      <div id="aboutText">
+      <p>My name is Connor. I'm based in Dover, OH where I graduated from Dover High School in 2025. I am the owner/photographer of CJS Photo. I've been shooting photos for clients since 2020 (since I was in middle school believe it or not!) A fun fact about me is that away from the lens, I am a Firefighter/EMT in Tuscarawas and Holmes counties and I'm currently working through paramedic school.</p>
+      <p>What originally started as a side interest has grown into building not only a business, but also relationships with each client looking to invest in their own photo memories or work developments.</p>
+      <p>Continuing to grow as a photographer, I'm continuing to learn and build my portfolio. Thank you for taking the time to look at my website and I hope to work with you very soon!</p>
+      </div>
+      <div class="badges">
+        <div class="badge"><strong>Since 2020</strong><span>Shooting for clients</span></div>
+        <div class="badge"><strong>Dover, OH</strong><span>Proudly local</span></div>
+        <div class="badge"><strong>Firefighter / EMT</strong><span>Tuscarawas &amp; Holmes counties</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section alt" id="contact">
+  <div class="wrap contact">
+    <div class="contact-intro reveal">
+      <h2>Let's plan your session</h2>
+      <p>Tell me what you have in mind and I'll reply within a day or two.</p>
+      <div class="contact-lines">
+        <a class="mail" id="emailLink" href="mailto:connorstewart@cjsphotohub.com">connorstewart@cjsphotohub.com</a>
+        <a class="mail" id="phoneLink" href="tel:+13304405475">330-440-5475</a>
+      </div>
+      <div class="social">
+        <!-- Facebook: paste your page's full URL into href -->
+        <a id="fbLink" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8s-1.4-.3-2.8-.3c-2.8 0-4.5 1.7-4.5 4.7v2.5H7v3.3h2.6V22h3.9z"/></svg>
+          <span id="fbLabel">@CJS Photography</span>
+        </a>
+        <a id="igLink" href="https://www.instagram.com/cjsphotographyaccount/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          <span id="igLabel">@cjsphotographyaccount</span>
+        </a>
+      </div>
+    </div>
+
+    <form class="form reveal" id="form" novalidate>
+      <!-- PASTE YOUR WEB3FORMS ACCESS KEY (free at web3forms.com) -->
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="New inquiry from CJS Photography website">
+      <input type="hidden" name="from_name" value="CJS Photography Website">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+      <label>Name<input type="text" name="name" required autocomplete="name"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <div class="row">
+        <label>Session type
+          <select name="session_type" id="sessionType" required>
+            <option value="">Choose one</option>
+            <option>Regular Senior Session</option>
+            <option>Mini Senior Session</option>
+            <option>Children / Family / Couples</option>
+            <option>Auto, Headshots &amp; Products</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+        <label>Preferred date<input type="date" name="preferred_date"></label>
+      </div>
+      <label>Message<textarea name="message" rows="5" required placeholder="Location ideas, number of people, anything I should know."></textarea></label>
+      <button class="btn btn-primary" type="submit" id="submitBtn">Send inquiry</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+<main class="view" id="view-portfolio">
+<!-- PORTFOLIO: add your photos to the 4 groups in script.js -->
+<section class="section page-top" id="portfolio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Selected work</h2>
+      <p>Real people, real places, honest light.</p>
+    </div>
+    <div class="filters reveal" id="filters" role="group" aria-label="Filter portfolio">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="product-auto">Product / Auto</button>
+      <button data-filter="headshots">Headshots</button>
+      <button data-filter="couples-families">Couples / Families</button>
+      <button data-filter="seniors">Seniors</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+</main>
+<main class="view" id="view-services">
+<section class="section page-top alt" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Services</h2>
+      <p>Clear deliverables for every session. Not sure which fits? Just ask.</p>
+    </div>
+    <div class="cards">
+      <!-- EDIT PRICES BELOW -->
+      <article class="card reveal">
+        <h3>Regular Senior Session</h3>
+        <div class="price">$245</div>
+        <ul>
+          <li>Up to 2 locations</li>
+          <li>Up to 2 outfit changes</li>
+          <li>Approximately 50 photos delivered in a digital gallery with print release</li>
+        </ul>
+        <button class="btn btn-primary" data-package="Regular Senior Session">Book This Service</button>
+      </article>
+      <article class="card reveal">
+        <h3>Mini Senior Session</h3>
+        <div class="price">$145</div>
+        <ul>
+          <li>Quick, single-evening shoot</li>
+          <li>1 location</li>
+          <li>Approximately 20 photos delivered in a digital gallery with print release</li>
+        </ul>
+        <button class="btn btn-line" data-package="Mini Senior Session">Book This Service</button>
+      </article>
+      <article class="card reveal">
+        <h3>Children / Family / Couples</h3>
+        <div class="price">$195</div>
+        <ul>
+          <li>Single-evening shoot</li>
+          <li>Perfect for engagements</li>
+          <li>1 location</li>
+          <li>Approximately 25 photos delivered in a digital gallery with print release</li>
+        </ul>
+        <button class="btn btn-line" data-package="Children / Family / Couples">Book This Service</button>
+      </article>
+      <article class="card reveal">
+        <h3>Auto, Headshots &amp; Products</h3>
+        <div class="price quote">Inquire for Info &amp; Pricing</div>
+        <ul>
+          <li>Perfect for business or organization</li>
+          <li>Autos and headshots done on-location</li>
+          <li>For pricing, please reach out through the contact form</li>
+        </ul>
+        <button class="btn btn-line" data-package="Auto, Headshots &amp; Products">Request a Quote</button>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <p>&copy; <span id="year"></span> CJS Photography</p>
+  <p>Based in Dover, OH. Serving Tuscarawas County and Surrounding Areas.</p>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
+  <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">&#8250;</button>
+</div>
+
+<script src="config.js"></script>
+<script>
+/* ============================================================
+   SAMPLE CONTENT (shown until your Google Sheet is connected)
+   Once config.js has a SHEET_ID, the text, services and portfolio
+   all come from your Google Sheet and Drive folders instead.
+   ============================================================ */
+const U = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1400&q=80`;
+const SAMPLE = {
+  'product-auto': { label: 'Product / Auto', photos: [U('photo-1496337589254-7e19d01cec44'), U('photo-1492144534655-ae79c964c9d7'), U('photo-1441986300917-64674bd600d8')] },
+  'headshots': { label: 'Headshots', photos: [U('photo-1472099645785-5658abf4ff4e'), U('photo-1500648767791-00dcc994a43e'), U('photo-1531746020798-e6953c6e8e04')] },
+  'couples-families': { label: 'Couples / Families', photos: [U('photo-1519741497674-611481863552'), U('photo-1511895426328-dc8714191300')] },
+  'seniors': { label: 'Seniors', photos: [U('photo-1523580846011-d3a5bc25702b'), U('photo-1494790108377-be9c29b29330'), U('photo-1529626455594-4ff0802cfb7e')] }
+};
+const PATTERN = ['tall', '', 'wide', '', '', 'tall', '', ''];
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+let GROUPS = {}, PHOTOS = [], items = [];
+for (const [k, g] of Object.entries(SAMPLE))
+  GROUPS[k] = { label: g.label, cover: g.photos[0], photos: g.photos.map(p => ({ src: p, thumb: p })) };
+
+/* ---------- Portfolio rendering (groups interleaved in "All") ---------- */
+const grid = $('#grid');
+function renderPortfolio() {
+  PHOTOS = [];
+  const max = Math.max(0, ...Object.values(GROUPS).map(g => g.photos.length));
+  for (let i = 0; i < max; i++)
+    for (const [cat, g] of Object.entries(GROUPS))
+      if (g.photos[i]) PHOTOS.push({ ...g.photos[i], cat, alt: `${g.label} ${i + 1}` });
+  grid.innerHTML = PHOTOS.length ? '' : '<p class="empty">Photos coming soon.</p>';
+  PHOTOS.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = `item ${PATTERN[i % PATTERN.length]}`;
+    b.dataset.cat = p.cat; b.dataset.i = i;
+    b.setAttribute('aria-label', `Open photo: ${p.alt}`);
+    b.innerHTML = `<img src="${esc(p.thumb)}" alt="${esc(p.alt)}" loading="lazy"><span>${esc(GROUPS[p.cat].label)}</span>`;
+    grid.appendChild(b);
+  });
+  items = $$('.item');
+  $('#filters').innerHTML = '<button class="active" data-filter="all">All</button>' +
+    Object.entries(GROUPS).map(([k, g]) => `<button data-filter="${k}">${esc(g.label)}</button>`).join('');
+  $('#tiles').innerHTML = Object.entries(GROUPS).map(([k, g]) =>
+    `<a class="tile" href="#portfolio" data-filter="${k}" style="background-image:url('${esc(g.cover || '')}')"><span>${esc(g.label)}</span></a>`).join('');
+}
+renderPortfolio();
+
+/* ---------- Filtering ---------- */
+let EMBED = null;
+function applyFilter(f) {
+  if (EMBED) return showEmbed(f);
+  $$('#filters button').forEach(x => x.classList.toggle('active', x.dataset.filter === f));
+  items.forEach(it => {
+    const show = f === 'all' || it.dataset.cat === f;
+    clearTimeout(it._t);
+    if (show) {
+      it.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => it.classList.remove('hide')));
+    } else {
+      it.classList.add('hide');
+      it._t = setTimeout(() => (it.hidden = true), 350);
+    }
+  });
+}
+$('#filters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) applyFilter(b.dataset.filter); });
+$('#tiles').addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) applyFilter(t.dataset.filter); });
+
+/* ---------- Lightbox ---------- */
+const lb = $('#lightbox'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
+let current = 0, list = [];
+const visible = () => items.filter(it => !it.hidden && !it.classList.contains('hide'));
+function show(i) {
+  current = (i + list.length) % list.length;
+  const p = PHOTOS[list[current].dataset.i];
+  lbImg.style.opacity = 0;
+  setTimeout(() => { lbImg.src = p.src; lbImg.alt = p.alt; lbCap.textContent = p.alt; lbImg.style.opacity = 1; }, 150);
+}
+function openLb(it) {
+  list = visible();
+  show(list.indexOf(it));
+  lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  $('#lbClose').focus();
+}
+function closeLb() {
+  lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+grid.addEventListener('click', e => { const it = e.target.closest('.item'); if (it) openLb(it); });
+$('#lbClose').onclick = closeLb;
+$('#lbPrev').onclick = () => show(current - 1);
+$('#lbNext').onclick = () => show(current + 1);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowLeft') show(current - 1);
+  if (e.key === 'ArrowRight') show(current + 1);
+});
+let tx = 0;
+lb.addEventListener('touchstart', e => (tx = e.touches[0].clientX), { passive: true });
+lb.addEventListener('touchend', e => {
+  const d = e.changedTouches[0].clientX - tx;
+  if (Math.abs(d) > 50) show(current + (d < 0 ? 1 : -1));
+});
+
+/* ---------- Nav ---------- */
+const nav = $('#nav'), toggle = $('#navToggle'), links = $('#navLinks');
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+toggle.onclick = () => {
+  const open = links.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', open);
+};
+links.addEventListener('click', e => {
+  if (e.target.tagName === 'A') { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+});
+
+/* ---------- Scroll reveal ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+$$('.reveal').forEach(el => io.observe(el));
+
+/* ---------- Service buttons pre-select the form ---------- */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-package]');
+  if (!btn) return;
+  $('#sessionType').value = btn.dataset.package;
+  location.hash = 'contact';
+  setTimeout(() => $('input[name=name]').focus({ preventScroll: true }), 500);
+});
+
+/* ---------- Tabs (hash routing): #home #portfolio #services ---------- */
+const VIEWS = ['home', 'portfolio', 'services'];
+function route() {
+  const id = location.hash.slice(1) || 'home';
+  const view = VIEWS.includes(id) ? id : 'home';
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
+  $$('.nav-links a[data-view]').forEach(a => a.classList.toggle('current', a.dataset.view === view));
+  const target = !VIEWS.includes(id) && document.getElementById(id);
+  target ? target.scrollIntoView() : window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+
+/* ---------- Contact form (Web3Forms) ---------- */
+const form = $('#form'), status = $('#status'), submitBtn = $('#submitBtn');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  status.className = 'status';
+  if (!form.checkValidity()) { form.reportValidity(); return; }
+  if (form.access_key.value === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+    status.textContent = 'Form not connected yet: add your Web3Forms access key in index.html.';
+    status.classList.add('err'); return;
+  }
+  submitBtn.disabled = true; submitBtn.textContent = 'Sending...';
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message);
+    status.textContent = "Inquiry sent. Thanks, I'll be in touch soon.";
+    status.classList.add('ok'); form.reset();
+  } catch (err) {
+    status.textContent = 'Could not send. Please try again or email connorstewart@cjsphotohub.com.';
+    status.classList.add('err');
+  } finally {
+    submitBtn.disabled = false; submitBtn.textContent = 'Send inquiry';
+  }
+});
+
+$('#year').textContent = new Date().getFullYear();
+
+/* ============================================================
+   GOOGLE SHEET + DRIVE CONTENT
+   ============================================================ */
+const SHEET_ID = (typeof CONFIG !== 'undefined' && CONFIG.SHEET_ID) || '';
+const pick = (s, re) => { s = (s || '').trim(); const m = s.match(re) || s.match(/[?&]id=([\w-]+)/); return m ? m[1] : (/^[\w-]{15,}$/.test(s) ? s : ''); };
+const folderId = s => pick(s, /folders\/([\w-]+)/);
+const fileId = s => pick(s, /\/d\/([\w-]+)/);
+const driveImg = (id, w) => `https://lh3.googleusercontent.com/d/${id}=w${w}`;
+
+function parseCSV(t) {
+  const rows = []; let r = [], f = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { r.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; r.push(f); f = ''; rows.push(r); r = []; }
+    else f += c;
+  }
+  if (f || r.length) { r.push(f); rows.push(r); }
+  return rows;
+}
+async function readTab(name) {
+  const res = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}`);
+  if (!res.ok) throw new Error('Could not read tab ' + name);
+  const rows = parseCSV(await res.text());
+  const head = rows.shift().map(h => h.trim().toLowerCase());
+  return rows.filter(r => r.some(c => c.trim())).map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || '').trim()])));
+}
+async function listFolder(id, key) {
+  let files = [], tok = '';
+  do {
+    const q = encodeURIComponent(`'${id}' in parents and mimeType contains 'image/' and trashed=false`);
+    const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=nextPageToken,files(id,name)&orderBy=name&pageSize=200&key=${key}${tok ? '&pageToken=' + tok : ''}`);
+    const d = await res.json();
+    if (d.error) throw new Error(d.error.message);
+    files = files.concat(d.files || []); tok = d.nextPageToken;
+  } while (tok);
+  return files;
+}
+
+function applySettings(s) {
+  if (s.tagline) $('#heroTag').textContent = s.tagline;
+  if (s.heading) $('#aboutHeading').textContent = s.heading;
+  const paras = [1, 2, 3].map(n => s['about paragraph ' + n]).filter(Boolean);
+  if (paras.length) $('#aboutText').replaceChildren(...paras.map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
+  const hero = fileId(s['hero photo']); if (hero) $('.hero-bg').style.backgroundImage = `url('${driveImg(hero, 2000)}')`;
+  const me = fileId(s['about photo']); if (me) $('#aboutImg').src = driveImg(me, 900);
+  if (s.phone) { $('#phoneLink').href = 'tel:' + s.phone.replace(/[^\d+]/g, ''); $('#phoneLink').textContent = s.phone; }
+  if (s.email) { $('#emailLink').href = 'mailto:' + s.email; $('#emailLink').textContent = s.email; }
+  if (s['facebook link']) $('#fbLink').href = s['facebook link'];
+  if (s['facebook label']) $('#fbLabel').textContent = s['facebook label'];
+  if (s['instagram link']) $('#igLink').href = s['instagram link'];
+  if (s['instagram label']) $('#igLabel').textContent = s['instagram label'];
+  if (s['form access key']) document.querySelector('[name=access_key]').value = s['form access key'];
+}
+
+function renderServices(rows) {
+  rows = rows.filter(r => r.name && r.show.toLowerCase() !== 'no');
+  if (!rows.length) return;
+  $('.cards').innerHTML = rows.map((r, i) => `<article class="card"><h3>${esc(r.name)}</h3>
+    <div class="price${/^\$?\d/.test(r.price) ? '' : ' quote'}">${esc(r.price)}</div>
+    <ul>${r.details.split('\n').filter(d => d.trim()).map(d => `<li>${esc(d.trim())}</li>`).join('')}</ul>
+    <button class="btn ${i ? 'btn-line' : 'btn-primary'}" data-package="${esc(r.name)}">${esc(r['button text'] || 'Book This Service')}</button></article>`).join('');
+  $('#sessionType').innerHTML = '<option value="">Choose one</option>' + rows.map(r => `<option>${esc(r.name)}</option>`).join('') + '<option>Not sure yet</option>';
+}
+
+async function listFiles(id, s) {
+  if (s['apps script url']) {
+    const d = await (await fetch(`${s['apps script url']}?folder=${id}`)).json();
+    if (d.error) throw new Error(d.error);
+    return d.files || [];
+  }
+  return listFolder(id, s['google api key']);
+}
+async function loadPortfolio(rows, s) {
+  const out = {};
+  await Promise.all(rows.filter(r => r.label && r.show.toLowerCase() !== 'no').map(async r => {
+    const id = folderId(r['folder link']); if (!id) return;
+    const man = fileId(r['cover photo']);
+    try {
+      const files = await listFiles(id, s);
+      if (!files.length) return;
+      const cover = files.find(f => /cover/i.test(f.name)) || files[Math.floor(files.length / 3)];
+      out[r.label] = { label: r.label, cover: man ? driveImg(man, 900) : driveImg(cover.id, 900), photos: files.map(f => ({ src: driveImg(f.id, 2000), thumb: driveImg(f.id, 900) })) };
+    } catch (err) { console.warn('Folder failed: ' + r.label, err); }
+  }));
+  // keep the order from the Sheet
+  const ordered = {};
+  rows.forEach((r, i) => { if (out[r.label]) ordered['g' + i] = out[r.label]; });
+  if (Object.keys(ordered).length) { GROUPS = ordered; renderPortfolio(); }
+}
+
+/* No API key yet: show each Drive folder with Google's built-in folder viewer (for testing) */
+function renderEmbed(rows) {
+  const g = rows.filter(r => r.label && r.show.toLowerCase() !== 'no' && folderId(r['folder link']));
+  if (!g.length) return;
+  EMBED = {};
+  g.forEach((r, i) => (EMBED['g' + i] = { label: r.label, id: folderId(r['folder link']), cover: fileId(r['cover photo']) ? driveImg(fileId(r['cover photo']), 900) : '' }));
+  const keys = Object.keys(EMBED);
+  $('#filters').innerHTML = keys.map((k, i) => `<button${i ? '' : ' class="active"'} data-filter="${k}">${esc(EMBED[k].label)}</button>`).join('');
+  $('#tiles').innerHTML = keys.map(k => `<a class="tile" href="#portfolio" data-filter="${k}"${EMBED[k].cover ? ` style="background-image:url('${EMBED[k].cover}')"` : ''}><span>${esc(EMBED[k].label)}</span></a>`).join('');
+  showEmbed(keys[0]);
+}
+function showEmbed(k) {
+  $$('#filters button').forEach(x => x.classList.toggle('active', x.dataset.filter === k));
+  grid.style.display = 'block';
+  grid.innerHTML = `<iframe class="embed" src="https://drive.google.com/embeddedfolderview?id=${EMBED[k].id}#grid" title="${esc(EMBED[k].label)}"></iframe>`;
+}
+
+async function loadFromGoogle() {
+  if (!SHEET_ID) return;
+  try {
+    const [st, pf, sv] = await Promise.all([readTab('Settings'), readTab('Portfolio'), readTab('Services')]);
+    const s = {}; st.forEach(r => (s[(r.setting || '').toLowerCase()] = r.value));
+    applySettings(s); renderServices(sv);
+    if (s['google api key'] || s['apps script url']) await loadPortfolio(pf, s);
+    else renderEmbed(pf);
+  } catch (err) { console.warn('Google content could not load, showing built-in content.', err); }
+}
+loadFromGoogle();
+
+</script>
+</body>
+</html>
