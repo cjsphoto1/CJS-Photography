@@ -2,7 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1029">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CJS Photo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
 <title>CJS Photography | Dover, OH &amp; Tuscarawas County</title>
 <meta name="description" content="CJS Photography by Connor Stewart: portraits, senior sessions, events and commercial work in Dover, Ohio and Tuscarawas County.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -221,6 +229,38 @@ h2{font-size:clamp(2rem,4.6vw,3.2rem)}
 .hero-bg{opacity:0;transition:opacity 1.2s ease}.hero-bg.ready{opacity:1}
 html.pending #heroTag,html.pending #aboutHeading,html.pending #aboutText,html.pending .cards,html.pending #aboutImg,html.pending #tiles,html.pending #grid,html.pending #filters{visibility:hidden}
 .hero-bg{background-color:#0d1330;background-image:radial-gradient(110% 90% at 75% 15%,rgba(132,51,232,.35),transparent 60%)}
+/* Mobile + PWA polish */
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{-webkit-tap-highlight-color:transparent;overflow-x:clip}
+a,button,select,input,textarea{touch-action:manipulation}
+.nav{padding-top:calc(20px + env(safe-area-inset-top));padding-left:max(clamp(20px,4vw,48px),env(safe-area-inset-left));padding-right:max(clamp(20px,4vw,48px),env(safe-area-inset-right))}
+.nav.scrolled{padding-top:calc(12px + env(safe-area-inset-top))}
+.hero-inner{padding-bottom:calc(clamp(56px,10vh,110px) + env(safe-area-inset-bottom))}
+.footer{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+.lightbox{height:100dvh;touch-action:pan-y}
+.lightbox img{max-height:78dvh}
+.lb-close{top:calc(14px + env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));min-width:48px;min-height:48px}
+.lb-nav{min-width:56px;min-height:56px}
+.install{margin-top:10px;background:none;border:1px solid var(--accent);color:var(--ink);border-radius:99px;padding:10px 22px;cursor:pointer;min-height:44px}
+.ios-hint{margin-top:8px}
+@media (hover:none){
+  .card:hover,.tile:hover,.btn:hover{transform:none;box-shadow:none}
+  .item:hover img{transform:none}.item span{display:none}
+}
+@media (max-width:700px){
+  .section{padding:64px 0}
+  .nav-links{height:100dvh;padding-top:env(safe-area-inset-top)}
+  .nav-toggle{width:44px;height:44px}
+  .nav-toggle span{left:10px;right:10px}.nav-toggle span:first-child{top:16px}.nav-toggle span:last-child{top:26px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-24px;padding:0 24px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:0 0 auto;min-height:44px}
+  .btn{min-height:48px}
+  .card{padding:28px 22px}
+  .social a{height:48px}
+  .form input,.form select,.form textarea{font-size:16px}
+  .form .btn{width:100%;justify-self:stretch;min-height:52px}
+}
 </style>
 </head>
 <body>
@@ -409,6 +449,8 @@ html.pending #heroTag,html.pending #aboutHeading,html.pending #aboutText,html.pe
 
 <footer class="footer">
   <p>&copy; <span id="year"></span> CJS Photography</p>
+  <button class="install" id="installBtn" hidden>Install the app</button>
+  <p class="ios-hint" id="iosHint" hidden>Install this site: tap the Share button, then Add to Home Screen.</p>
   <p>Based in Dover, OH. Serving Tuscarawas County and Surrounding Areas.</p>
 </footer>
 
@@ -603,6 +645,15 @@ form.addEventListener('submit', async e => {
 });
 
 $('#year').textContent = new Date().getFullYear();
+
+/* ---------- PWA: offline support + install button ---------- */
+if ('serviceWorker' in navigator && location.protocol !== 'file:')
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+let installEvt;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('#installBtn').hidden = false; });
+$('#installBtn').addEventListener('click', async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $('#installBtn').hidden = true; });
+window.addEventListener('appinstalled', () => ($('#installBtn').hidden = true));
+if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !navigator.standalone) $('#iosHint').hidden = false;
 
 /* ============================================================
    GOOGLE SHEET + DRIVE CONTENT

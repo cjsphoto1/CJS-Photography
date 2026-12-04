@@ -1,0 +1,49 @@
+{
+  "name": "CJS Photography",
+  "short_name": "CJS Photo",
+  "description": "Photography by Connor Stewart: portraits, seniors, couples, families, auto, headshots and products across Northeast Ohio.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a1029",
+  "theme_color": "#0a1029",
+  "categories": [
+    "photo",
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "images/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Portfolio",
+      "url": "./#portfolio"
+    },
+    {
+      "name": "Services",
+      "url": "./#services"
+    },
+    {
+      "name": "Book a session",
+      "url": "./#contact"
+    }
+  ]
+}
