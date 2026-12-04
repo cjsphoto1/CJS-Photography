@@ -485,15 +485,24 @@ $('#tiles').addEventListener('click', e => { const t = e.target.closest('.tile')
 const lb = $('#lightbox'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
 let current = 0, list = [];
 const visible = () => items.filter(it => !it.hidden && !it.classList.contains('hide'));
-function show(i) {
+let showToken = 0;
+function show(i, instant) {
   current = (i + list.length) % list.length;
-  const p = PHOTOS[list[current].dataset.i];
+  const p = PHOTOS[list[current].dataset.i], t = ++showToken;
+  lbCap.textContent = p.alt; lbImg.alt = p.alt;
+  const swap = () => {
+    if (t !== showToken) return;
+    lbImg.src = p.thumb; lbImg.style.opacity = 1;          // instant (already cached) version of the SAME photo
+    const full = new Image();                                 // then sharpen to the large version
+    full.onload = () => { if (t === showToken) lbImg.src = p.src; };
+    full.src = p.src;
+  };
   lbImg.style.opacity = 0;
-  setTimeout(() => { lbImg.src = p.src; lbImg.alt = p.alt; lbCap.textContent = p.alt; lbImg.style.opacity = 1; }, 150);
+  instant ? swap() : setTimeout(swap, 150);
 }
 function openLb(it) {
   list = visible();
-  show(list.indexOf(it));
+  show(list.indexOf(it), true);
   lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
   $('#lbClose').focus();
