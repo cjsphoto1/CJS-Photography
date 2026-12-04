@@ -217,6 +217,10 @@ h2{font-size:clamp(2rem,4.6vw,3.2rem)}
 .item.ready img{opacity:1}
 @media (max-width:900px){.grid{column-count:2}}
 @media (max-width:480px){.grid{column-gap:8px}.item{margin-bottom:8px}}
+/* No flashing: hero fades in once the final photo is loaded; Sheet-driven content waits for the Sheet */
+.hero-bg{opacity:0;transition:opacity 1.2s ease}.hero-bg.ready{opacity:1}
+html.pending #heroTag,html.pending #aboutHeading,html.pending #aboutText,html.pending .cards,html.pending #aboutImg,html.pending #tiles,html.pending #grid,html.pending #filters{visibility:hidden}
+.hero-bg{background-color:#0d1330;background-image:radial-gradient(110% 90% at 75% 15%,rgba(132,51,232,.35),transparent 60%)}
 </style>
 </head>
 <body>
@@ -246,7 +250,7 @@ h2{font-size:clamp(2rem,4.6vw,3.2rem)}
 <main class="view active" id="view-home">
 <!-- HERO: swap the background with images/hero.jpg -->
 <section class="hero" id="home">
-  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=80')"></div>
+  <div class="hero-bg"></div>
   <div class="hero-inner">
     <h1>CJS Photography</h1>
     <p id="heroTag">Capturing the Light Across Northeast Ohio</p>
@@ -417,30 +421,18 @@ h2{font-size:clamp(2rem,4.6vw,3.2rem)}
 
 <script src="config.js"></script>
 <script>
-/* ============================================================
-   SAMPLE CONTENT (shown until your Google Sheet is connected)
-   Once config.js has a SHEET_ID, the text, services and portfolio
-   all come from your Google Sheet and Drive folders instead.
-   ============================================================ */
-const U = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1400&q=80`;
-const SAMPLE = {
-  'product-auto': { label: 'Product / Auto', photos: [U('photo-1496337589254-7e19d01cec44'), U('photo-1492144534655-ae79c964c9d7'), U('photo-1441986300917-64674bd600d8')] },
-  'headshots': { label: 'Headshots', photos: [U('photo-1472099645785-5658abf4ff4e'), U('photo-1500648767791-00dcc994a43e'), U('photo-1531746020798-e6953c6e8e04')] },
-  'couples-families': { label: 'Couples / Families', photos: [U('photo-1519741497674-611481863552'), U('photo-1511895426328-dc8714191300')] },
-  'seniors': { label: 'Seniors', photos: [U('photo-1523580846011-d3a5bc25702b'), U('photo-1494790108377-be9c29b29330'), U('photo-1529626455594-4ff0802cfb7e')] }
-};
-const PATTERN = ['tall', '', 'wide', '', '', 'tall', '', ''];
+/* Portfolio, services and text come from your Google Sheet and Drive folders (see config.js). */
+if (typeof CONFIG !== 'undefined' && CONFIG.SHEET_ID) { document.documentElement.classList.add('pending'); setTimeout(() => document.documentElement.classList.remove('pending'), 6000); }
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-let GROUPS = {}, PHOTOS = [], items = [];
-for (const [k, g] of Object.entries(SAMPLE))
-  GROUPS[k] = { label: g.label, cover: g.photos[0], photos: g.photos.map(p => ({ src: p, thumb: p })) };
+let GROUPS = {}, PHOTOS = [], items = [], portfolioRendered = false;
 
 /* ---------- Portfolio rendering (groups interleaved in "All") ---------- */
 const grid = $('#grid');
 function renderPortfolio() {
+  portfolioRendered = true;
   PHOTOS = [];
   const max = Math.max(0, ...Object.values(GROUPS).map(g => g.photos.length));
   for (let i = 0; i < max; i++)
@@ -467,7 +459,7 @@ function renderPortfolio() {
   $('#tiles').innerHTML = Object.entries(GROUPS).map(([k, g]) =>
     `<a class="tile" href="#portfolio" data-filter="${k}" style="background-image:url('${esc(g.cover || '')}')"><span>${esc(g.label)}</span></a>`).join('');
 }
-renderPortfolio();
+if (!(typeof CONFIG !== 'undefined' && CONFIG.SHEET_ID)) renderPortfolio();
 
 /* ---------- Filtering ---------- */
 let EMBED = null;
@@ -649,7 +641,7 @@ function applySettings(s) {
   if (s.heading) $('#aboutHeading').textContent = s.heading;
   const paras = [1, 2, 3].map(n => s['about paragraph ' + n]).filter(Boolean);
   if (paras.length) $('#aboutText').replaceChildren(...paras.map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
-  const hero = fileId(s['hero photo']); if (hero) $('.hero-bg').style.backgroundImage = `url('${driveImg(hero, 2000)}')`;
+  const hero = fileId(s['hero photo']); if (hero) setHero(driveImg(hero, 2000));
   const me = fileId(s['about photo']); if (me) $('#aboutImg').src = driveImg(me, 900);
   if (s.email) { $('#emailLink').href = 'mailto:' + s.email; $('#emailLink').textContent = s.email; }
   if (s['facebook link']) $('#fbLink').href = s['facebook link'];
@@ -707,13 +699,26 @@ function renderEmbed(rows) {
   showEmbed(keys[0]);
 }
 function showEmbed(k) {
+  portfolioRendered = true;
   $$('#filters button').forEach(x => x.classList.toggle('active', x.dataset.filter === k));
   grid.style.display = 'block'; grid.style.columnCount = 1;
   grid.innerHTML = `<iframe class="embed" src="https://drive.google.com/embeddedfolderview?id=${EMBED[k].id}#grid" title="${esc(EMBED[k].label)}"></iframe>`;
 }
 
+const DEFAULT_HERO = '';
+let heroSet = false;
+function setHero(url) {
+  heroSet = true;
+  const bg = $('.hero-bg'), im = new Image();
+  if (!url) { bg.classList.add('ready'); return; }
+  const done = () => { bg.style.backgroundImage = `url('${url}')`; bg.classList.add('ready'); };
+  im.onload = done;
+  im.onerror = () => (url !== DEFAULT_HERO ? setHero(DEFAULT_HERO) : done());
+  im.src = url;
+}
+
 async function loadFromGoogle() {
-  if (!SHEET_ID) return;
+  if (!SHEET_ID) { setHero(DEFAULT_HERO); return; }
   try {
     const [st, pf, sv] = await Promise.all([readTab('Settings'), readTab('Portfolio'), readTab('Services')]);
     const s = {}; st.forEach(r => (s[(r.setting || '').toLowerCase()] = r.value));
@@ -721,6 +726,12 @@ async function loadFromGoogle() {
     if (s['google api key'] || s['apps script url']) await loadPortfolio(pf, s);
     else renderEmbed(pf);
   } catch (err) { console.warn('Google content could not load, showing built-in content.', err); }
+  finally {
+    if (!heroSet) setHero(DEFAULT_HERO);
+    if (!portfolioRendered) renderPortfolio();
+    await Promise.race([$('#aboutImg').decode().catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
+    document.documentElement.classList.remove('pending');
+  }
 }
 loadFromGoogle();
 
