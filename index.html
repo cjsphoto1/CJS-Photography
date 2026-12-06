@@ -328,6 +328,7 @@ a,button,select,input,textarea{touch-action:manipulation}
 @media (hover:none){.gcard:hover{transform:none}}
 @media (max-width:900px){.ggrid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:480px){.ggrid{grid-template-columns:1fr}.gcard{aspect-ratio:16/10}}
+#galleries .section-head p{max-width:68ch}
 </style>
 </head>
 <body>
@@ -339,7 +340,7 @@ a,button,select,input,textarea{touch-action:manipulation}
     <a href="#home" data-view="home">Home</a>
     <a href="#portfolio" data-view="portfolio">Portfolio</a>
     <a href="#services" data-view="services">Services</a>
-    <a href="#galleries" data-view="galleries">Client Galleries</a>
+    <a href="#galleries" data-view="galleries">Galleries</a>
     <a href="#about">About</a>
     <a href="#contact" class="nav-cta">Book a session</a>
   </nav>
@@ -463,7 +464,10 @@ a,button,select,input,textarea{touch-action:manipulation}
 <main class="view" id="view-galleries">
 <section class="section page-top" id="galleries">
   <div class="wrap">
-    <div class="section-head reveal"><h2>Client Galleries</h2><p>Photographed with me? Find your gallery below, open it, and enter the passcode I sent you to view and download your photos.</p></div>
+    <div class="section-head reveal"><h2>Galleries</h2>
+      <p>Completed a photo shoot? Find your gallery below, open it, and enter the passcode I sent you to view and download your photos. Most projects have a 1-3 week expected completion time unless told otherwise.</p>
+      <p>Please download ALL photos from your gallery as soon as possible. Each gallery deletes itself automatically after a certain period of time. Please message or fill out a contact form if your gallery is deleted and you are missing any of your photos.</p>
+    </div>
     <div class="ggrid" id="galleryGrid"></div>
     <p class="gallery-help reveal">Can't find your gallery or lost your passcode? <a href="#contact">Send me a message</a>.</p>
   </div>
@@ -812,7 +816,7 @@ function renderGalleries(rows) {
   $('#galleryGrid').innerHTML = g.length ? g.map(r => {
     const id = fileId(r['cover photo']);
     return `<a class="gcard" href="${esc(r['pixieset link'])}" target="_blank" rel="noopener noreferrer"${id ? ` style="background-image:url('${driveImg(id, 900)}')"` : ''}><span class="gtitle">${esc(r.title)}</span><span class="gnote">${esc(r.note || 'Passcode required')}</span><span class="gcta">Open gallery</span></a>`;
-  }).join('') : '<p class="empty">Client galleries will appear here.</p>';
+  }).join('') : '<p class="empty">Galleries will appear here.</p>';
 }
 async function loadPortfolio(rows, s) {
   const out = {};
