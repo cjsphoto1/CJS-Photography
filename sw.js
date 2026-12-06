@@ -1,6 +1,6 @@
 /* CJS Photography service worker: works offline and keeps content fresh.
    Bump VERSION whenever you want every visitor's cached copy replaced. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = 'cjs-shell-' + VERSION, RUNTIME = 'cjs-runtime-' + VERSION, MAX_RUNTIME = 150;
 const PRECACHE = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'images/icons/icon-192.png', 'images/icons/icon-512.png'];
 const DATA_HOSTS = ['docs.google.com', 'script.google.com', 'script.googleusercontent.com', 'www.googleapis.com'];
