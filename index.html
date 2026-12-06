@@ -279,7 +279,7 @@ h2{font-size:clamp(2rem,4.6vw,3.2rem)}
 @media (max-width:480px){.grid{column-gap:8px}.item{margin-bottom:8px}}
 /* No flashing: hero fades in once the final photo is loaded; Sheet-driven content waits for the Sheet */
 .hero-bg{opacity:0;transition:opacity 1.2s ease}.hero-bg.ready{opacity:1}
-html.pending #heroTag,html.pending #aboutHeading,html.pending #aboutText,html.pending .cards,html.pending #aboutImg,html.pending #tiles,html.pending #grid,html.pending #filters{visibility:hidden}
+html.pending #galleryGrid,html.pending #heroTag,html.pending #aboutHeading,html.pending #aboutText,html.pending .cards,html.pending #aboutImg,html.pending #tiles,html.pending #grid,html.pending #filters{visibility:hidden}
 .hero-bg{background-color:#0d1330;background-image:radial-gradient(110% 90% at 75% 15%,rgba(132,51,232,.35),transparent 60%)}
 /* Mobile + PWA polish */
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
@@ -315,6 +315,19 @@ a,button,select,input,textarea{touch-action:manipulation}
 }
 .brand .brand-text{color:var(--ink);font-weight:700;font-style:normal;white-space:nowrap}
 .brand .brand-text span{color:var(--accent-hi);font-weight:500;font-style:normal}
+/* Client galleries */
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+.gcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:4/5;padding:22px;border-radius:8px;overflow:hidden;background:linear-gradient(160deg,#25135a,#0f1536) center/cover;border:1px solid var(--line);transition:transform .35s,border-color .35s}
+.gcard::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(10,16,41,.92))}
+.gcard>*{position:relative;z-index:1}
+.gtitle{font-family:var(--serif);font-weight:700;font-size:1.3rem}
+.gnote{color:var(--muted);font-size:.9rem;margin:4px 0 14px}
+.gcta{align-self:flex-start;border:1px solid var(--accent);border-radius:99px;padding:10px 20px;font-size:.9rem;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+.gcard:hover{transform:translateY(-6px);border-color:var(--accent)}
+.gallery-help{margin-top:36px;color:var(--muted)}.gallery-help a{color:var(--accent-hi);border-bottom:1px solid var(--accent)}
+@media (hover:none){.gcard:hover{transform:none}}
+@media (max-width:900px){.ggrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.ggrid{grid-template-columns:1fr}.gcard{aspect-ratio:16/10}}
 </style>
 </head>
 <body>
@@ -326,6 +339,7 @@ a,button,select,input,textarea{touch-action:manipulation}
     <a href="#home" data-view="home">Home</a>
     <a href="#portfolio" data-view="portfolio">Portfolio</a>
     <a href="#services" data-view="services">Services</a>
+    <a href="#galleries" data-view="galleries">Client Galleries</a>
     <a href="#about">About</a>
     <a href="#contact" class="nav-cta">Book a session</a>
   </nav>
@@ -443,6 +457,15 @@ a,button,select,input,textarea{touch-action:manipulation}
       <button data-filter="seniors">Seniors</button>
     </div>
     <div class="grid" id="grid"></div>
+  </div>
+</section>
+</main>
+<main class="view" id="view-galleries">
+<section class="section page-top" id="galleries">
+  <div class="wrap">
+    <div class="section-head reveal"><h2>Client Galleries</h2><p>Photographed with me? Find your gallery below, open it, and enter the passcode I sent you to view and download your photos.</p></div>
+    <div class="ggrid" id="galleryGrid"></div>
+    <p class="gallery-help reveal">Can't find your gallery or lost your passcode? <a href="#contact">Send me a message</a>.</p>
   </div>
 </section>
 </main>
@@ -653,7 +676,7 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- Tabs (hash routing): #home #portfolio #services ---------- */
-const VIEWS = ['home', 'portfolio', 'services'];
+const VIEWS = ['home', 'portfolio', 'galleries', 'services'];
 function route() {
   const id = location.hash.slice(1) || 'home';
   const view = VIEWS.includes(id) ? id : 'home';
@@ -783,6 +806,14 @@ async function listFiles(id, s) {
   }
   return listFolder(id, s['google api key']);
 }
+/* Client galleries: cards that open a passcode-protected Pixieset gallery. No photos or passcodes live on this site. */
+function renderGalleries(rows) {
+  const g = rows.filter(r => r.title && /^https:\/\//i.test(r['pixieset link'] || '') && (r.show || 'yes').toLowerCase() !== 'no');
+  $('#galleryGrid').innerHTML = g.length ? g.map(r => {
+    const id = fileId(r['cover photo']);
+    return `<a class="gcard" href="${esc(r['pixieset link'])}" target="_blank" rel="noopener noreferrer"${id ? ` style="background-image:url('${driveImg(id, 900)}')"` : ''}><span class="gtitle">${esc(r.title)}</span><span class="gnote">${esc(r.note || 'Passcode required')}</span><span class="gcta">Open gallery</span></a>`;
+  }).join('') : '<p class="empty">Client galleries will appear here.</p>';
+}
 async function loadPortfolio(rows, s) {
   const out = {};
   await Promise.all(rows.filter(r => r.label && r.show.toLowerCase() !== 'no').map(async r => {
@@ -832,17 +863,18 @@ function setHero(url) {
 }
 
 async function loadFromGoogle() {
-  if (!SHEET_ID) { setHero(DEFAULT_HERO); return; }
+  if (!SHEET_ID) { setHero(DEFAULT_HERO); renderGalleries([]); return; }
   try {
-    const [st, pf, sv] = await Promise.all([readTab('Settings'), readTab('Portfolio'), readTab('Services')]);
+    const [st, pf, sv, gl] = await Promise.all([readTab('Settings'), readTab('Portfolio'), readTab('Services'), readTab('Galleries').catch(() => [])]);
     const s = {}; st.forEach(r => (s[(r.setting || '').toLowerCase()] = r.value));
-    applySettings(s); renderServices(sv);
+    applySettings(s); renderServices(sv); renderGalleries(gl);
     if (s['google api key'] || s['apps script url']) await loadPortfolio(pf, s);
     else renderEmbed(pf);
   } catch (err) { console.warn('Google content could not load, showing built-in content.', err); }
   finally {
     if (!heroSet) setHero(DEFAULT_HERO);
     if (!portfolioRendered) renderPortfolio();
+    if (!$('#galleryGrid').innerHTML) renderGalleries([]);
     await Promise.race([$('#aboutImg').decode().catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
     document.documentElement.classList.remove('pending');
   }
