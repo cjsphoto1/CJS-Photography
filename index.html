@@ -338,6 +338,7 @@ a,button,select,input,textarea{touch-action:manipulation}
 .lb-zoom{position:absolute;top:calc(14px + env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));display:flex;gap:10px}
 .lb-zoom button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(10,16,41,.7);color:var(--ink);font-size:1.6rem;line-height:1;cursor:pointer}
 .lb-zoom button:hover{border-color:var(--accent)}
+.lightbox img{max-height:84dvh}
 </style>
 </head>
 <body>
@@ -550,7 +551,7 @@ a,button,select,input,textarea{touch-action:manipulation}
   <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
   <div class="lb-zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&minus;</button></div>
   <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
-  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <figure><img id="lbImg" alt=""></figure>
   <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">&#8250;</button>
 </div>
 
@@ -579,7 +580,7 @@ function renderPortfolio() {
     b.className = 'item';
     b.dataset.cat = p.cat; b.dataset.i = i;
     b.setAttribute('aria-label', `Open photo: ${p.alt}`);
-    b.innerHTML = `<img src="${esc(p.thumb)}" alt="${esc(p.alt)}" loading="lazy"><span>${esc(GROUPS[p.cat].label)}</span>`;
+    b.innerHTML = `<img src="${esc(p.thumb)}" alt="${esc(p.alt)}" loading="lazy">`;
     grid.appendChild(b);
     const im = b.querySelector('img');
     const fit = () => { // match the tile to the photo: landscape stays landscape, portrait stays portrait
@@ -617,7 +618,7 @@ $('#filters').addEventListener('click', e => { const b = e.target.closest('butto
 $('#tiles').addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) applyFilter(t.dataset.filter); });
 
 /* ---------- Lightbox ---------- */
-const lb = $('#lightbox'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
+const lb = $('#lightbox'), lbImg = $('#lbImg');
 let current = 0, list = [];
 const visible = () => items.filter(it => !it.hidden && !it.classList.contains('hide'));
 let showToken = 0;
@@ -625,7 +626,7 @@ function show(i, instant) {
   resetZoom();
   current = (i + list.length) % list.length;
   const p = PHOTOS[list[current].dataset.i], t = ++showToken;
-  lbCap.textContent = p.alt; lbImg.alt = p.alt;
+  lbImg.alt = p.alt;
   const swap = () => {
     if (t !== showToken) return;
     lbImg.src = p.thumb; lbImg.style.opacity = 1;          // instant (already cached) version of the SAME photo
