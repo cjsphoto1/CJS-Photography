@@ -339,6 +339,9 @@ a,button,select,input,textarea{touch-action:manipulation}
 .lb-zoom button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(10,16,41,.7);color:var(--ink);font-size:1.6rem;line-height:1;cursor:pointer}
 .lb-zoom button:hover{border-color:var(--accent)}
 .lightbox img{max-height:84dvh}
+.item.pre{opacity:0}
+.item.in{animation:itemIn .9s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes itemIn{from{opacity:0;transform:translateY(28px)}}
 </style>
 </head>
 <body>
@@ -567,33 +570,53 @@ let GROUPS = {}, PHOTOS = [], items = [], portfolioRendered = false;
 
 /* ---------- Portfolio rendering (groups interleaved in "All") ---------- */
 const grid = $('#grid');
-function renderPortfolio() {
+/* Photos are laid out at their final shape BEFORE they load (so nothing jumps while you scroll), then fade in as they scroll into view. */
+let renderToken = 0;
+const probeSrc = u => (/googleusercontent\.com\/d\//.test(u) ? u.replace(/=w\d+$/, '=w64') : u);   // tiny version, just to learn the photo's shape
+const probeRatio = p => new Promise(res => {
+  const im = new Image(), t = setTimeout(() => res(1.5), 4000);
+  const fin = ok => { clearTimeout(t); res(ok && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 1.5); };
+  im.onload = () => fin(true); im.onerror = () => fin(false); im.src = probeSrc(p.thumb);
+});
+const loader = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { loader.unobserve(e.target); const im = e.target.querySelector('img'); im.src = im.dataset.src; }
+}), { rootMargin: '600px 0px' });
+const revealer = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { revealer.unobserve(e.target); e.target._seen = true; tryReveal(e.target); }
+}), { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+function tryReveal(it) {
+  if (it._seen && it._loaded && it.classList.contains('pre')) { it.classList.remove('pre'); it.classList.add('in'); }
+}
+async function renderPortfolio() {
   portfolioRendered = true;
+  const token = ++renderToken;
   PHOTOS = [];
   const max = Math.max(0, ...Object.values(GROUPS).map(g => g.photos.length));
   for (let i = 0; i < max; i++)
     for (const [cat, g] of Object.entries(GROUPS))
       if (g.photos[i]) PHOTOS.push({ ...g.photos[i], cat, alt: `${g.label} ${i + 1}` });
-  grid.innerHTML = PHOTOS.length ? '' : '<p class="empty">Photos coming soon.</p>';
-  PHOTOS.forEach((p, i) => {
-    const b = document.createElement('button');
-    b.className = 'item';
-    b.dataset.cat = p.cat; b.dataset.i = i;
-    b.setAttribute('aria-label', `Open photo: ${p.alt}`);
-    b.innerHTML = `<img src="${esc(p.thumb)}" alt="${esc(p.alt)}" loading="lazy">`;
-    grid.appendChild(b);
-    const im = b.querySelector('img');
-    const fit = () => { // match the tile to the photo: landscape stays landscape, portrait stays portrait
-      if (im.naturalWidth) b.style.aspectRatio = Math.min(1.9, Math.max(0.6, im.naturalWidth / im.naturalHeight));
-      b.classList.add('ready');
-    };
-    im.complete && im.naturalWidth ? fit() : (im.addEventListener('load', fit), im.addEventListener('error', fit));
-  });
-  items = $$('.item');
   $('#filters').innerHTML = '<button class="active" data-filter="all">All</button>' +
     Object.entries(GROUPS).map(([k, g]) => `<button data-filter="${k}">${esc(g.label)}</button>`).join('');
   $('#tiles').innerHTML = Object.entries(GROUPS).map(([k, g]) =>
     `<a class="tile" href="#portfolio" data-filter="${k}" style="background-image:url('${esc(g.cover || '')}')"><span>${esc(g.label)}</span></a>`).join('');
+  grid.innerHTML = PHOTOS.length ? '' : '<p class="empty">Photos coming soon.</p>';
+  items = [];
+  const ratios = await Promise.all(PHOTOS.map(probeRatio));
+  if (token !== renderToken) return;
+  PHOTOS.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = 'item pre';
+    b.dataset.cat = p.cat; b.dataset.i = i;
+    b.style.aspectRatio = Math.min(1.9, Math.max(0.6, ratios[i]));
+    b.setAttribute('aria-label', `Open photo: ${p.alt}`);
+    b.innerHTML = `<img data-src="${esc(p.thumb)}" alt="${esc(p.alt)}" decoding="async">`;
+    const im = b.querySelector('img');
+    const done = () => { b._loaded = true; b.classList.add('ready'); tryReveal(b); };
+    im.addEventListener('load', done); im.addEventListener('error', done);
+    grid.appendChild(b);
+    loader.observe(b); revealer.observe(b);
+  });
+  items = $$('.item');
 }
 if (!(typeof CONFIG !== 'undefined' && CONFIG.SHEET_ID)) renderPortfolio();
 
